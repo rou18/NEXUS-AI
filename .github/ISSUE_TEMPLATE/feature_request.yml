@@ -1,0 +1,53 @@
+name: Feature or improvement proposal
+description: Propose an improvement or new idea for review (no active feature development during freeze)
+title: "[Proposal] "
+labels:
+  - help wanted
+body:
+  - type: markdown
+    attributes:
+      value: |
+        NEXUS AI is in **development freeze**. New features are not actively implemented. Proposals are welcome for discussion and future consideration, but no timeline or acceptance is promised.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - engine
+        - local-ai
+        - pixel-hq
+        - discord
+        - infrastructure
+        - testing
+        - documentation
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: What user problem would this solve? Keep it concrete.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+      description: Describe the smallest useful version and any alternatives.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks and constraints
+      description: Security, cost, design lock, data, license, or maintenance concerns.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I read PROJECT_FREEZE.md and understand this is a proposal, not a scheduled feature.
+          required: true
+        - label: I did not include secrets, personal data, or unlicensed assets.
+          required: true

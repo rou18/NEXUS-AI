@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>NEXUS TOWER · 픽셀 사무실</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="hud">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="brand-text">
+      <span class="brand-kicker">NEXUS OFFICE OS · TOWER</span>
+      <h1>NEXUS TOWER <span class="brand-sub">픽셀 사무실</span></h1>
+    </span>
+  </div>
+  <nav class="mainnav" id="mainNav" aria-label="주요 메뉴">
+    <button type="button" data-view="overview" aria-current="page">전체 현황</button>
+    <button type="button" data-view="tower">가상 사옥</button>
+    <button type="button" data-view="board">업무 관리</button>
+    <button type="button" data-view="staff">직원 관리</button>
+    <button type="button" data-view="activity">활동 기록</button>
+  </nav>
+  <div class="hud-side">
+    <span class="chip" id="hudSummary" data-tone="idle">업무 0 · 진행 0 · 완료 0</span>
+    <span class="chip" id="opsAlert" data-tone="idle">승인 요청 0</span>
+    <span class="chip" id="connectionChip" data-tone="idle">연결 중…</span>
+    <span class="chip chip-mono" id="clockChip" data-tone="idle">--:--</span>
+    <button type="button" class="pixel-button pixel-button-ghost" id="refreshButton">새로고침</button>
+    <button type="button" class="pixel-button pixel-button-ghost" id="reconnectButton" title="서버에 즉시 다시 연결합니다">재연결</button>
+  </div>
+  <aside id="assistantWidget" class="assistant-widget" aria-label="NEXUS 전용 비서"></aside>
+</header>
+
+<p class="staged-note conn-note" id="connectionNote" role="status" aria-live="polite">연결 상태를 확인하는 중…</p>
+
+<main class="layout">
+  <section class="view" data-view-panel="overview" aria-label="전체 현황">
+    <section class="summary-bar" aria-label="업무 요약">
+      <article class="stat" data-tone="slate">
+        <p class="stat-label">총 업무</p>
+        <p class="stat-value" id="statTotal">0</p>
+        <p class="stat-note" id="statHigh">우선순위 높음 0건</p>
+      </article>
+      <article class="stat" data-tone="sky">
+        <p class="stat-label">진행 중</p>
+        <p class="stat-value" id="statActive">0</p>
+        <p class="stat-note" id="statActiveNote">계획 0 · 작업 0</p>
+      </article>
+      <article class="stat" data-tone="mint">
+        <p class="stat-label">완료</p>
+        <p class="stat-value" id="statDone">0</p>
+        <progress class="meter" id="doneBar" max="100" value="0" aria-label="완료 비율"></progress>
+      </article>
+      <article class="stat" data-tone="amber">
+        <p class="stat-label">검토 필요</p>
+        <p class="stat-value" id="statReview">0</p>
+        <p class="stat-note" id="statRework">수정 중 0건</p>
+      </article>
+      <article class="stat" data-tone="coral">
+        <p class="stat-label">실패 · 차단</p>
+        <p class="stat-value" id="statBlocked">0</p>
+        <p class="stat-note">사람 확인 대기</p>
+      </article>
+    </section>
+
+    <div class="columns">
+      <div class="side-column">
+        <section class="panel" aria-labelledby="officeTitle">
+          <div class="panel-head">
+            <h2 id="officeTitle">팀별 업무 방</h2>
+            <p class="panel-hint">방을 누르면 그 팀 업무만 보입니다</p>
+          </div>
+          <div class="office-grid" id="officeGrid"></div>
+          <div class="office-detail" id="officeDetail" hidden>
+            <p class="office-detail-title" id="officeDetailTitle">팀</p>
+            <p class="office-detail-body" id="officeDetailBody"></p>
+          </div>
+          <ul class="legend" aria-label="상태 색상">
+            <li data-tone="idle">대기</li>
+            <li data-tone="plan">계획중</li>
+            <li data-tone="work">작업중</li>
+            <li data-tone="review">검토중</li>
+            <li data-tone="rework">수정중</li>
+            <li data-tone="done">완료</li>
+            <li data-tone="blocked">차단</li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="statusTitle">
+          <div class="panel-head">
+            <h2 id="statusTitle">상태 분포</h2>
+            <p class="panel-hint" id="statusTotal">0건</p>
+          </div>
+          <ul class="status-list" id="statusList"></ul>
+        </section>
+      </div>
+
+      <div class="side-column">
+        <section class="panel ops-panel" aria-labelledby="opsTitle">
+          <div class="panel-head">
+            <h2 id="opsTitle">운영 요약</h2>
+            <p class="panel-hint">승인 · 차단 · 대기 · 인계</p>
+          </div>
+          <div id="opsPanel"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="recentTitle">
+          <div class="panel-head">
+            <h2 id="recentTitle">최근 업무</h2>
+            <p class="panel-hint">수동 업무 보드 기록</p>
+          </div>
+          <div class="recent-list" id="overviewRecent"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="floorsTitle">
+          <div class="panel-head">
+            <h2 id="floorsTitle">층 요약</h2>
+            <p class="panel-hint">7개 층 · 37명</p>
+          </div>
+          <div class="floor-list" id="floorSummary"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" data-view-panel="tower" aria-label="가상 사옥" hidden>
+    <div class="tower-bar">
+      <div class="elevator" role="group" aria-label="층 선택">
+        <span class="elevator-label">엘리베이터</span>
+        <div class="floor-chips" id="floorChips"></div>
+      </div>
+      <div class="tower-controls">
+        <span class="chip" id="towerLive" data-tone="idle">NEXUS 기록 확인 중…</span>
+        <button type="button" class="pixel-button pixel-button-ghost" id="pauseButton" aria-pressed="false">일시 정지</button>
+        <label class="switch"><input type="checkbox" id="stageToggle" checked> 일상 연출</label>
+        <label class="switch"><input type="checkbox" id="lowSpecToggle"> 저사양 모드</label>
+      </div>
+    </div>
+    <p class="staged-note" id="stagedNote">걷기·대화·휴게는 화면 연출입니다. 실제 업무 상태는 NEXUS 실행 기록에서만 읽고, 기록이 없으면 미확인으로 표시합니다.</p>
+
+    <div class="tower-shell">
+      <div class="tower-board">
+        <div class="tower-title">
+          <h2 id="floorTitle">7F · 대표실 · 총괄실</h2>
+          <p id="floorMeta">층 정보를 불러오는 중…</p>
+        </div>
+        <div id="mapControls" class="map-controls" aria-label="맵 보기 설정">
+<button type="button" data-camera="fullscreen">전체 화면</button><button type="button" data-camera="out" aria-label="맵 축소">−</button><button type="button" data-camera="in" aria-label="맵 확대">＋</button><button type="button" data-camera="fit">화면 맞춤</button><button type="button" data-camera="follow" aria-pressed="false">선택 직원 추적</button>
+<label>직원 찾기 <input id="mapSearch" type="search" placeholder="이름 또는 직무"></label><div id="mapResults"></div><label><input id="mascotToggle" type="checkbox" checked> 마스코트</label><span class="muted">빈 공간을 드래그해 이동</span></div>
+        <div class="tower-scene" id="towerScene" aria-label="선택한 층의 픽셀 사무실"></div>
+        <p class="mission-note" id="missionNote" aria-live="polite">연출할 인계·승인 기록을 확인하는 중…</p>
+        <ul class="legend" aria-label="층 상태 색상">
+          <li data-tone="idle">대기</li>
+          <li data-tone="plan">계획중</li>
+          <li data-tone="work">작업중</li>
+          <li data-tone="review">검토중</li>
+          <li data-tone="blocked">차단</li>
+          <li data-tone="done">완료</li>
+          <li data-tone="unknown">미확인</li>
+        </ul>
+      </div>
+
+      <aside class="tower-side">
+        <section class="panel" aria-labelledby="floorInfoTitle">
+          <div class="panel-head">
+            <h2 id="floorInfoTitle">층 정보</h2>
+            <p class="panel-hint" id="floorInfoHint">실제 기록만 표시</p>
+          </div>
+          <div id="floorInfo"></div>
+        </section>
+
+        <section class="panel ops-panel" aria-labelledby="opsTowerTitle">
+          <div class="panel-head">
+            <h2 id="opsTowerTitle">운영 요약</h2>
+            <p class="panel-hint">실제 기록만</p>
+          </div>
+          <div id="opsPanelTower"></div>
+        </section>
+
+        <section class="panel agent-panel" id="towerAgentPanel" hidden aria-labelledby="towerAgentName">
+          <div class="panel-head">
+            <h2 id="towerAgentName">직원</h2>
+            <button type="button" class="icon-button" id="towerAgentClose" aria-label="직원 상세 닫기">✕</button>
+          </div>
+          <p class="agent-tag" id="towerAgentTag" data-tone="idle">미확인</p>
+          <p class="agent-team-motto" id="towerTeamMotto">팀 공간 미확인</p>
+          <dl class="agent-detail" id="towerDetailList"></dl>
+          <div class="agent-actions">
+            <button type="button" class="pixel-button pixel-button-ghost" id="towerBoardLink">이 팀 업무 보기</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" data-view-panel="board" aria-label="업무 관리" hidden>
+    <section class="panel board-section" aria-labelledby="boardTitle">
+      <div class="panel-head">
+        <h2 id="boardTitle">업무 보드</h2>
+        <p class="panel-hint" id="boardCount">0건</p>
+      </div>
+
+      <form class="task-form" id="taskForm" novalidate>
+        <p class="form-title" id="formTitle">새 업무 등록</p>
+        <div class="form-grid">
+          <label class="field field-wide">업무 제목
+            <input id="titleInput" type="text" maxlength="120" placeholder="예: 블로그 12월 1주 초안 검수" autocomplete="off">
+          </label>
+          <label class="field">담당 팀
+            <select id="teamSelect"></select>
+          </label>
+          <label class="field">상태
+            <select id="statusSelect"></select>
+          </label>
+          <label class="field">우선순위
+            <select id="prioritySelect"></select>
+          </label>
+          <label class="field field-wide">업무 설명
+            <textarea id="detailInput" rows="2" maxlength="2000" placeholder="완료 기준이나 확인할 내용을 적습니다 (선택)"></textarea>
+          </label>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="pixel-button" id="formSubmit">업무 등록</button>
+          <button type="button" class="pixel-button pixel-button-ghost" id="formCancel" hidden>수정 취소</button>
+        </div>
+      </form>
+
+      <div class="filter-row" id="filterRow" role="group" aria-label="업무 필터">
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" class="filter" data-filter="active" aria-pressed="false">진행</button>
+        <button type="button" class="filter" data-filter="review" aria-pressed="false">검토</button>
+        <button type="button" class="filter" data-filter="blocked" aria-pressed="false">차단</button>
+        <button type="button" class="filter" data-filter="done" aria-pressed="false">완료</button>
+        <button type="button" class="filter filter-ghost" id="filterClear" hidden>팀 필터 해제</button>
+      </div>
+
+      <article class="detail-panel" id="detailPanel" hidden aria-live="polite">
+        <div class="detail-head">
+          <h3 id="detailTitle">업무</h3>
+          <button type="button" class="icon-button" id="detailClose" aria-label="상세 닫기">✕</button>
+        </div>
+        <p class="detail-meta" id="detailMeta"></p>
+        <p class="detail-text" id="detailText"></p>
+        <div class="detail-controls">
+          <label class="field">상태 <select id="detailStatus"></select></label>
+          <label class="field">우선순위 <select id="detailPriority"></select></label>
+          <button type="button" class="pixel-button" id="detailSave">변경 저장</button>
+          <button type="button" class="pixel-button pixel-button-ghost" id="detailDone">완료 처리</button>
+          <button type="button" class="pixel-button pixel-button-danger" id="detailDelete">삭제</button>
+        </div>
+      </article>
+
+      <div class="task-list" id="taskList"></div>
+    </section>
+  </section>
+
+  <section class="view" data-view-panel="staff" aria-label="직원 관리" hidden>
+    <section class="panel" aria-labelledby="staffTitle">
+      <div class="panel-head">
+        <h2 id="staffTitle">캐릭터 도감</h2>
+        <p class="panel-hint" id="staffCount">0명</p>
+      </div>
+      <div class="catalog-filters"><label>직원 검색 <input id="staffSearch" type="search" placeholder="이름 · ID · 직무 · 캐릭터"></label><label>소속 팀 <select id="staffTeam"></select></label></div>
+      <div class="staff-grid" id="staffGrid"></div>
+      <p class="empty-note" id="staffNote"></p>
+    </section>
+  </section>
+
+  <section class="view" data-view-panel="activity" aria-label="활동 기록" hidden>
+    <div class="activity-grid">
+      <section class="panel" aria-labelledby="activityTasksTitle">
+        <div class="panel-head">
+          <h2 id="activityTasksTitle">수동 업무 보드 기록</h2>
+          <p class="panel-hint">최근 10건</p>
+        </div>
+        <div class="activity-list" id="activityTasks"></div>
+      </section>
+      <section class="panel" aria-labelledby="activityLiveTitle">
+        <div class="panel-head">
+          <h2 id="activityLiveTitle">NEXUS 실행 기록</h2>
+          <p class="panel-hint">차단·오류·인계</p>
+        </div>
+        <div class="activity-list" id="activityLive"></div>
+      </section>
+    </div>
+    <p class="empty-note" id="activityNote"></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>픽셀 사무실 · NEXUS TOWER · 로컬 SQLite · 127.0.0.1 전용 · 외부 CDN 없음</p>
+  <p>직원 이름과 외형은 표시용 고정 프로필입니다. 업무 상태는 저장된 기록에서만 읽습니다.</p>
+</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

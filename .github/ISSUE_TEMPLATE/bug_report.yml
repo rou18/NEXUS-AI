@@ -1,0 +1,72 @@
+name: Bug report
+description: Report a reproducible defect in NEXUS AI
+title: "[Bug] "
+labels:
+  - bug
+  - testing
+body:
+  - type: markdown
+    attributes:
+      value: |
+        NEXUS AI is an experimental alpha in development freeze. Do not include secrets, personal data, real Discord IDs, or private logs. Report security issues privately through the Security tab instead.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - engine
+        - task board / pixel HQ (pixel-hq)
+        - T1 video
+        - T2 application development
+        - T3 blog
+        - T4 QA
+        - T5 research and development
+        - T6 investment
+        - Discord integration
+        - local AI / Ollama
+        - infrastructure / recovery
+        - documentation
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use synthetic data and placeholder IDs.
+      placeholder: |
+        1. Start ...
+        2. Open ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, Node version, Ollama model, Docker availability, browser version.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Safe evidence
+      description: Logs or screenshots with secrets and personal paths removed.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I removed tokens, webhook URLs, personal paths, real Discord IDs, and private data.
+          required: true
+        - label: This is not a security vulnerability or exposed credential (those go through SECURITY.md).
+          required: true
+        - label: I understand the project is in development freeze and fixes are not guaranteed.
+          required: true

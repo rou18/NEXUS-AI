@@ -1,0 +1,20 @@
+{
+  "profile": "desktop",
+  "note": "Windows developer PC with one local Ollama on 11435. The same physical GPU is not counted as a CPU node plus a GPU node.",
+  "compute": {
+    "nodes": {
+      "desktop-gpu": {
+        "endpoint": "http://127.0.0.1:11435",
+        "role": "gpu",
+        "ram_gb": 32,
+        "vram_gb": 16,
+        "max_concurrency": 1
+      }
+    },
+    "assignments": {
+      "classify": [{"node": "desktop-gpu", "model": "qwen3:8b"}],
+      "content": [{"node": "desktop-gpu", "model": "qwen3:8b"}],
+      "code": [{"node": "desktop-gpu", "model": "qwen2.5-coder:14b"}]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "mode": "local",
+  "team_development": true,
+  "local_model": "qwen3:8b",
+  "local_worker_model": "qwen2.5-coder:14b",
+  "local_critic_model": "qwen2.5-coder:14b",
+  "max_output_tokens": 2048,
+  "worker_output_tokens": 4096,
+  "compute": {
+    "nodes": {
+      "master": {
+        "endpoint": "http://127.0.0.1:11435",
+        "role": "cpu",
+        "max_concurrency": 1,
+        "ram_gb": 16,
+        "vram_gb": 0
+      },
+      "worker": {
+        "endpoint": "http://127.0.0.1:11436",
+        "role": "gpu",
+        "max_concurrency": 1,
+        "ram_gb": 32,
+        "vram_gb": 16
+      }
+    },
+    "assignments": {
+      "classify": [
+        {"node": "master", "model": "qwen3:4b"},
+        {"node": "master", "model": "qwen3:8b"}
+      ],
+      "content": [
+        {"node": "worker", "model": "qwen3:8b"},
+        {"node": "worker", "model": "gemma4:12b"},
+        {"node": "master", "model": "qwen3:8b"},
+        {"node": "master", "model": "qwen3:4b"}
+      ],
+      "code": [
+        {"node": "worker", "model": "qwen2.5-coder:14b"},
+        {"node": "worker", "model": "qwen3:8b"},
+        {"node": "worker", "model": "gemma4:12b"}
+      ]
+    },
+    "timeouts": {"probe_seconds": 3, "queue_seconds": 600, "request_seconds": 300},
+    "model_concurrency": {"qwen2.5-coder:14b": 1, "gemma4:12b": 1},
+    "probe_interval_seconds": 30,
+    "wait_retry_seconds": 15,
+    "failure_threshold": 3,
+    "cooldown_seconds": 60,
+    "vram_safety_ratio": 0.85,
+    "unknown_vram_slots": 1,
+    "failover": {
+      "cpu_fallback": {
+        "content": true,
+        "classify": true,
+        "code": false,
+        "project": false
+      },
+      "recovery_probe_attempts": 2,
+      "verify_models": true
+    }
+  },
+  "execution": {
+    "lease_seconds": 900,
+    "heartbeat_seconds": 60,
+    "task_seconds": 21600,
+    "stall_seconds": 3600
+  }
+}

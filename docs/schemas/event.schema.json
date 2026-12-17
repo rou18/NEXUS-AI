@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema",
+    "seq",
+    "at",
+    "task",
+    "kind",
+    "type",
+    "agent_id",
+    "data"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "at": {
+      "type": "number"
+    },
+    "task": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "agent_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,53 @@
+{
+  "id": "add",
+  "version": 1,
+  "role": "worker",
+  "input": "none",
+  "output": "add.py",
+  "permissions": [
+    "workspace_write",
+    "python_version"
+  ],
+  "dependencies": [],
+  "plan": {
+    "summary": "mock 덧셈 함수 생성",
+    "actions": [
+      {
+        "kind": "write",
+        "path": "add.py",
+        "text": "def add(a, b):\n    return a + b\n"
+      },
+      {
+        "kind": "command",
+        "name": "python_version"
+      }
+    ],
+    "checks": [
+      {
+        "kind": "python_syntax",
+        "path": "add.py"
+      },
+      {
+        "kind": "arithmetic",
+        "path": "add.py",
+        "function": "add",
+        "cases": [
+          {
+            "args": [
+              2,
+              3
+            ],
+            "expected": 5
+          },
+          {
+            "args": [
+              -2,
+              2
+            ],
+            "expected": 0
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+name: Documentation issue
+description: Report unclear, incorrect, broken, or missing documentation
+title: "[Docs] "
+labels:
+  - documentation
+  - good first issue
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Document or path
+      placeholder: "README.md / INSTALLATION.md / section name"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      description: Quote the section or describe the confusion.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: What should the document say instead?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I did not include secrets, personal data, or real Discord IDs.
+          required: true
+        - label: I checked that the suggested statement is accurate and does not overclaim tested behavior.
+          required: true

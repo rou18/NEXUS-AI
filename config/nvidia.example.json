@@ -1,0 +1,16 @@
+{
+  "mode": "nvidia",
+  "free_only": true,
+  "auto_charge": false,
+  "free_verified_at": 0,
+  "free_valid_until": 0,
+  "remaining_requests": 0,
+  "daily_requests": 10,
+  "task_tokens": 30000,
+  "max_output_tokens": 2048,
+  "rpm": 0,
+  "tpm": 0,
+  "retries": 1,
+  "worker_model": "nvidia/nemotron-3.5-bolt-e4b",
+  "critic_model": "nvidia/nemotron-3.5-bolt-e4b"
+}

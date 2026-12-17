@@ -1,0 +1,866 @@
+{
+  "schema": 1,
+  "project": "NEXUS-AI",
+  "created": "2026-12-02",
+  "note": "All tasks start as TODO. A task is DONE only after REVIEW evidence is re-derived by nexus/backlog.py; this file is a plan, not a completion record.",
+  "tasks": [
+    {
+      "id": "S-01",
+      "grade": "S",
+      "priority": 1,
+      "title": "백로그 잠금 만료 복구: 프로세스 재시작 후 대기열 무결성 검증",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_backlog.BacklogTests.test_expired_lease_requeues_with_backoff"
+        }
+      ]
+    },
+    {
+      "id": "S-02",
+      "grade": "S",
+      "priority": 1,
+      "title": "완료 검증기가 결과물 해시 불일치를 거부하는 회귀 테스트",
+      "depends_on": [
+        "S-01"
+      ],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_backlog.BacklogTests.test_verification_rejects_missing_or_wrong_artifact"
+        }
+      ]
+    },
+    {
+      "id": "S-03",
+      "grade": "S",
+      "priority": 1,
+      "title": "블로그 조사 단계 중단: 검색 쿼리/최대 출처 부족 시 부분 결과 보존",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_backlog_worker.BacklogWorkerTests.test_interrupted_research_preserves_partial_sources"
+        }
+      ]
+    },
+    {
+      "id": "S-04",
+      "grade": "S",
+      "priority": 1,
+      "title": "사무실 ops_line 차단 단계 헤더 표기와 요약 분리",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_office_data"
+        }
+      ]
+    },
+    {
+      "id": "S-05",
+      "grade": "S",
+      "priority": 1,
+      "title": "장시간 실행 작업 유실 방지: 저장 실패 시 재시도와 체크포인트",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_backlog_worker.BacklogWorkerTests.test_checkpoint_survives_a_failed_transition"
+        }
+      ]
+    },
+    {
+      "id": "S-06",
+      "grade": "S",
+      "priority": 1,
+      "title": "모델 사용 한도(BLOCKED) 시 작업 격리와 인계 기록 자동화",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_backlog_worker.BacklogWorkerTests.test_usage_limit_handoff_isolates_and_records_resume"
+        }
+      ]
+    },
+    {
+      "id": "S-07",
+      "grade": "S",
+      "priority": 1,
+      "title": "허위 완료 보고 감지: 통과 증거가 비어 있는 제출 거부",
+      "depends_on": [
+        "S-02"
+      ],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_backlog.BacklogTests.test_verification_requires_executed_passing_tests"
+        }
+      ]
+    },
+    {
+      "id": "S-08",
+      "grade": "S",
+      "priority": 1,
+      "title": "STOP/강제 종료 후 작업 재개와 잔여 상태 실제 검증",
+      "depends_on": [
+        "S-01"
+      ],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_backlog.BacklogTests.test_state_survives_store_reopen"
+        }
+      ]
+    },
+    {
+      "id": "A-01",
+      "grade": "A",
+      "priority": 2,
+      "title": "요구사항 자동 분석 결과를 검증 가능한 기준으로 변환",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "artifact",
+          "path": "artifacts/requirements.json",
+          "handler": "requirements",
+          "input": {
+            "request": "업무 등록과 수정 기능이 필요합니다. 목록 조회 화면에서 상태를 관리합니다. 저장은 데이터베이스에 영속화합니다. 응답 시간은 2초 이내여야 합니다. 보안을 위해 비밀번호를 암호화합니다. 등록 완료 후 알림을 전송합니다."
+          }
+        },
+        {
+          "kind": "test",
+          "target": "tests.test_backlog_handlers.HandlerTests.test_requirements_handler_produces_an_artifact_qa_can_verify"
+        }
+      ]
+    },
+    {
+      "id": "A-02",
+      "grade": "A",
+      "priority": 2,
+      "title": "코드 리뷰 자동화: 독립 검수자 분리 규칙",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_backlog.BacklogTests.test_verification_requires_independent_reviewer"
+        }
+      ]
+    },
+    {
+      "id": "A-03",
+      "grade": "A",
+      "priority": 2,
+      "title": "자동 테스트 생성: 빈 테스트/무의미 단언 거부",
+      "depends_on": [
+        "A-01"
+      ],
+      "checks": [
+        {
+          "kind": "artifact",
+          "path": "artifacts/generated-tests/test_generated.py",
+          "handler": "testgen",
+          "input": {
+            "module": "nexus.backlog",
+            "cases": [
+              {
+                "call": "backoff",
+                "args": [
+                  1
+                ],
+                "expect": 30
+              },
+              {
+                "call": "backoff",
+                "args": [
+                  3
+                ],
+                "expect": 120
+              }
+            ]
+          }
+        },
+        {
+          "kind": "test",
+          "target": "tests.test_backlog_handlers.HandlerTests.test_generated_tests_really_run_and_refuse_meaningless_cases"
+        }
+      ]
+    },
+    {
+      "id": "A-04",
+      "grade": "A",
+      "priority": 2,
+      "title": "프로젝트 초기화 자동화: 안전한 기본 구조 생성",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "artifact",
+          "path": "projects/nexus-demo/README.md",
+          "handler": "scaffold",
+          "input": {
+            "project": "nexus-demo"
+          }
+        },
+        {
+          "kind": "test",
+          "target": "tests.test_backlog_handlers.HandlerTests.test_scaffold_builds_a_runnable_project_without_overwriting"
+        }
+      ]
+    },
+    {
+      "id": "A-05",
+      "grade": "A",
+      "priority": 2,
+      "title": "빌드 자동화 실패 시 재시도와 원인 기록",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "artifact",
+          "path": "artifacts/build-repair/sample/repair.json",
+          "handler": "build_repair",
+          "input": {
+            "project": "sample",
+            "max_attempts": 2
+          }
+        },
+        {
+          "kind": "test",
+          "target": "tests.test_backlog_handlers.HandlerTests.test_build_repair_reproduces_the_failure_and_records_the_fix"
+        }
+      ]
+    },
+    {
+      "id": "A-06",
+      "grade": "A",
+      "priority": 2,
+      "title": "패키징/릴리스 준비 검증 체크리스트",
+      "depends_on": [
+        "A-01"
+      ],
+      "checks": [
+        {
+          "kind": "artifact",
+          "path": "artifacts/release.zip",
+          "handler": "package",
+          "input": {
+            "files": [
+              "artifacts/requirements.json"
+            ]
+          }
+        },
+        {
+          "kind": "test",
+          "target": "tests.test_backlog_handlers.HandlerTests.test_package_reopens_the_archive_and_verifies_hashes"
+        }
+      ]
+    },
+    {
+      "id": "A-07",
+      "grade": "A",
+      "priority": 2,
+      "title": "QA팀 독립 평가 결과 저장 구조",
+      "depends_on": [
+        "A-01"
+      ],
+      "checks": [
+        {
+          "kind": "artifact",
+          "path": "artifacts/qa-report.json",
+          "handler": "qa_record",
+          "input": {
+            "artifact": "artifacts/requirements.json",
+            "reviewer": "qa"
+          }
+        },
+        {
+          "kind": "test",
+          "target": "tests.test_backlog_handlers.HandlerTests.test_qa_record_keeps_worker_and_reviewer_apart"
+        }
+      ]
+    },
+    {
+      "id": "A-08",
+      "grade": "A",
+      "priority": 2,
+      "title": "자기개선 전후 성능 비교 실제 측정 기록",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_growth.GrowthTests.test_measured_improvement_is_approved_then_reused_and_rolled_back"
+        }
+      ]
+    },
+    {
+      "id": "A-09",
+      "grade": "A",
+      "priority": 2,
+      "title": "워크포스 실패 단계 복원 회귀 확장",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_workforce.WorkforceTests.test_failed_blog_run_keeps_completed_steps_and_blames_the_real_one"
+        }
+      ]
+    },
+    {
+      "id": "A-10",
+      "grade": "A",
+      "priority": 2,
+      "title": "블로그 성장 실패 보고 집계 확장",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_blog_growth.BlogGrowthTests.test_repeated_failure_classes_are_reported_from_real_rejections"
+        }
+      ]
+    },
+    {
+      "id": "A-11",
+      "grade": "A",
+      "priority": 2,
+      "title": "다중 프로젝트 동시 배정 스케줄러",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_workforce.WorkforceTests.test_two_projects_keep_separate_topics_and_drafts"
+        }
+      ]
+    },
+    {
+      "id": "A-12",
+      "grade": "A",
+      "priority": 2,
+      "title": "장시간 대기열 처리량 측정",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_team_dev.TeamDevelopmentTests.test_queue_three_independent_specialists_in_two_slots"
+        }
+      ]
+    },
+    {
+      "id": "A-13",
+      "grade": "A",
+      "priority": 2,
+      "title": "에이전트 장애 시 업무 인계 검증",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_workforce.WorkforceTests.test_failed_step_is_reassigned_to_a_different_capable_member"
+        }
+      ]
+    },
+    {
+      "id": "A-14",
+      "grade": "A",
+      "priority": 2,
+      "title": "팀장과 QA의 독립 검증 분리",
+      "depends_on": [
+        "A-03"
+      ],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_team.TeamReviewTests.test_lead_assigns_parallel_specialists_and_reads_both_responses"
+        }
+      ]
+    },
+    {
+      "id": "B-01",
+      "grade": "B",
+      "priority": 3,
+      "title": "로컬 모델 자동 선택 규칙",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_local.LocalTests.test_coder_selection_is_explicit_per_role_and_never_accepts_cloud_names"
+        }
+      ]
+    },
+    {
+      "id": "B-02",
+      "grade": "B",
+      "priority": 3,
+      "title": "무료 모델 공급자 상태 검사",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_models.ModelTests.test_explicit_local_cap_policy_without_provider_balance"
+        }
+      ]
+    },
+    {
+      "id": "B-03",
+      "grade": "B",
+      "priority": 3,
+      "title": "모델별 응답 성능 측정",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_models.ModelTests.test_success_logs_usage_without_content"
+        }
+      ]
+    },
+    {
+      "id": "B-04",
+      "grade": "B",
+      "priority": 3,
+      "title": "작업 난이도별 모델 라우팅",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_local.LocalTests.test_larger_worker_limit_does_not_expand_critic_or_planner"
+        }
+      ]
+    },
+    {
+      "id": "B-05",
+      "grade": "B",
+      "priority": 3,
+      "title": "응답 캐싱 구조",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_local_cache.CacheTests.test_cache_returns_a_verified_hit"
+        }
+      ]
+    },
+    {
+      "id": "B-06",
+      "grade": "B",
+      "priority": 3,
+      "title": "불필요한 모델 호출 제거",
+      "depends_on": [
+        "B-05"
+      ],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_local_cache.CacheTests.test_second_identical_call_avoids_the_model"
+        }
+      ]
+    },
+    {
+      "id": "B-07",
+      "grade": "B",
+      "priority": 3,
+      "title": "컨텍스트 절약 측정",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_local.LocalTests.test_conversation_keeps_latest_user_and_current_state_when_history_grows"
+        }
+      ]
+    },
+    {
+      "id": "B-08",
+      "grade": "B",
+      "priority": 3,
+      "title": "VRAM 사용 최적화 측정",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "B-09",
+      "grade": "B",
+      "priority": 3,
+      "title": "모델 전환 안정성 회귀",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_models.ModelTests.test_401_circuit_blocks_next_call_until_reverified"
+        }
+      ]
+    },
+    {
+      "id": "B-10",
+      "grade": "B",
+      "priority": 3,
+      "title": "유료 호출 기본 비활성 유지 검증",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_models.ModelTests.test_401_402_stop_without_fallback"
+        }
+      ]
+    },
+    {
+      "id": "B-11",
+      "grade": "B",
+      "priority": 3,
+      "title": "사용 한도 경고 처리",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_models.ModelTests.test_429_retry_after_checkpoint_no_early_retry"
+        }
+      ]
+    },
+    {
+      "id": "B-12",
+      "grade": "B",
+      "priority": 3,
+      "title": "429 재시도 백오프 검증",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_models.ModelTests.test_short_429_retries_with_reserved_budget"
+        }
+      ]
+    },
+    {
+      "id": "B-13",
+      "grade": "B",
+      "priority": 3,
+      "title": "로컬 호출 한도 정책 검증",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_local.LocalTests.test_worker_limit_is_bounded_before_transmission"
+        }
+      ]
+    },
+    {
+      "id": "B-14",
+      "grade": "B",
+      "priority": 3,
+      "title": "모델 응답 스키마 오류 처리",
+      "depends_on": [
+        "B-03"
+      ],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_local.LocalTests.test_bad_or_truncated_output_never_falls_back"
+        }
+      ]
+    },
+    {
+      "id": "C-01",
+      "grade": "C",
+      "priority": 4,
+      "title": "프로젝트별 업무 비용 분석 기록",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_operations.OperationsTest.test_project_cost_reads_real_events"
+        }
+      ]
+    },
+    {
+      "id": "C-02",
+      "grade": "C",
+      "priority": 4,
+      "title": "팀별 생산성 측정",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_operations.OperationsTest.test_team_productivity_counts_real_backlog_work"
+        }
+      ]
+    },
+    {
+      "id": "C-03",
+      "grade": "C",
+      "priority": 4,
+      "title": "콘텐츠 제작 성과 기록 구조",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_blog_growth.BlogGrowthTests.test_measured_gain_is_approved_and_applied_to_the_next_manuscript"
+        }
+      ]
+    },
+    {
+      "id": "C-04",
+      "grade": "C",
+      "priority": 4,
+      "title": "사용자 요청 관리 구조",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_conversation.ConversationTests.test_blog_request_without_topic_asks_and_does_not_start_work"
+        }
+      ]
+    },
+    {
+      "id": "C-05",
+      "grade": "C",
+      "priority": 4,
+      "title": "결과물 전달 체계",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_organization.OrganizationHandoffTests.test_cross_team_handoff_flows"
+        }
+      ]
+    },
+    {
+      "id": "C-06",
+      "grade": "C",
+      "priority": 4,
+      "title": "외부 업무 수주 관리 구조",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_operations.OperationsTest.test_client_intake_and_artifact_update"
+        }
+      ]
+    },
+    {
+      "id": "C-07",
+      "grade": "C",
+      "priority": 4,
+      "title": "수익/지출 기록 구조",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_operations.OperationsTest.test_ledger_report_and_correction"
+        }
+      ]
+    },
+    {
+      "id": "C-08",
+      "grade": "C",
+      "priority": 4,
+      "title": "투자팀 모의 분석 환경",
+      "depends_on": [
+        "C-07"
+      ],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_operations.OperationsTest.test_research_note_rejects_private_urls"
+        }
+      ]
+    },
+    {
+      "id": "C-09",
+      "grade": "C",
+      "priority": 4,
+      "title": "페이퍼 트레이딩 검증",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_operations.OperationsTest.test_paper_orders_are_simulated_only"
+        }
+      ]
+    },
+    {
+      "id": "C-10",
+      "grade": "C",
+      "priority": 4,
+      "title": "블로그 게시 일정 관리",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_operations.OperationsTest.test_content_schedule_rejects_publishing"
+        }
+      ]
+    },
+    {
+      "id": "C-11",
+      "grade": "C",
+      "priority": 4,
+      "title": "유튜브 콘텐츠 일정 관리",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_operations.OperationsTest.test_content_schedule_rejects_publishing"
+        }
+      ]
+    },
+    {
+      "id": "C-12",
+      "grade": "C",
+      "priority": 4,
+      "title": "콘텐츠 중복 검사",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test",
+          "target": "tests.test_blog_growth.BlogGrowthTests.test_candidate_is_deterministic_and_deduplicated"
+        }
+      ]
+    },
+    {
+      "id": "D-01",
+      "grade": "D",
+      "priority": 5,
+      "title": "읽기 전용 원격 상태 조회 설계",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "artifact",
+          "path": "docs/NEXUS_BACKLOG_PLAN.json"
+        }
+      ]
+    },
+    {
+      "id": "D-02",
+      "grade": "D",
+      "priority": 5,
+      "title": "모바일 화면 대응",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "D-03",
+      "grade": "D",
+      "priority": 5,
+      "title": "태블릿 화면 대응",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "D-04",
+      "grade": "D",
+      "priority": 5,
+      "title": "Discord 연동 상태 검증",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "D-05",
+      "grade": "D",
+      "priority": 5,
+      "title": "n8n 연동 상태 검증",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "D-06",
+      "grade": "D",
+      "priority": 5,
+      "title": "원격 접속 인증 구조 검토",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "D-07",
+      "grade": "D",
+      "priority": 5,
+      "title": "원격 포트 개방 금지 검증",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "D-08",
+      "grade": "D",
+      "priority": 5,
+      "title": "인증 없는 원격 제어 차단 검증",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "D-09",
+      "grade": "D",
+      "priority": 5,
+      "title": "원격 상태 조회 감사 로그",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "D-10",
+      "grade": "D",
+      "priority": 5,
+      "title": "원격 조회 실패 복구",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "D-11",
+      "grade": "D",
+      "priority": 5,
+      "title": "원격 조회 권한 분리",
+      "depends_on": [],
+      "checks": [
+        {
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "D-12",
+      "grade": "D",
+      "priority": 5,
+      "title": "원격 배포 전 체크리스트",
+      "depends_on": [
+        "D-07"
+      ],
+      "checks": [
+        {
+          "kind": "test"
+        }
+      ]
+    }
+  ]
+}

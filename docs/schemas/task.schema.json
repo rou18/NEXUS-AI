@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "goal",
+    "status",
+    "attempts",
+    "cursor",
+    "plan",
+    "evidence",
+    "next_action"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "goal": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PLANNED",
+        "APPROVED",
+        "RUNNING",
+        "TESTING",
+        "COMPLETED",
+        "BLOCKED",
+        "FAILED",
+        "ROLLED_BACK",
+        "NEEDS_INPUT",
+        "PLAN_REVIEW",
+        "READY",
+        "REVIEW_REQUIRED"
+      ]
+    },
+    "attempts": {
+      "type": "integer"
+    },
+    "cursor": {
+      "type": "integer"
+    },
+    "plan": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "plan.schema.json"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object"
+    },
+    "next_action": {
+      "type": "string"
+    },
+    "workspace": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "project"
+      ]
+    },
+    "parent_id": {
+      "type": "string"
+    },
+    "step_cursor": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "plan_hash": {
+      "type": "string"
+    },
+    "result_hash": {
+      "type": "string"
+    },
+    "project_plan": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

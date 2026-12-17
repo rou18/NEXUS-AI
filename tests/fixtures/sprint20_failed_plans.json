@@ -1,0 +1,187 @@
+[
+  {
+    "attempt": 1,
+    "plan": {
+      "requirements": [
+        {
+          "id": "COMMON-01",
+          "text": "한국어 기본; 코어→사무실→실전 운영 순서; 단계별 사용자 확인. 팀장이 목표·단계·권한에 따라 인원과 역할을 정한다. 1인 및 3인 이상 사례에서 역할별 ID·배정 근거를 확인하고 동시에 작업한 구간과 대기를 구분한다. 전체 목표 질문에는 작업의 범위와 남은 조건을 답한다."
+        },
+        {
+          "id": "COMMON-02",
+          "text": "로컬 Qwen 기본·NVIDIA 선택 보조·Codex 기본 제외; 신규 결제·유료 폴백 금지."
+        },
+        {
+          "id": "COMMON-03",
+          "text": "독립 권한 브로커·승인·긴급 중단·로그·복구; 실제 근거 없이 완료 선언 금지."
+        }
+      ],
+      "steps": [
+        {
+          "checks": [
+            {
+              "kind": "python_syntax",
+              "path": "app.py"
+            },
+            {
+              "kind": "python_test",
+              "path": "test_app.py"
+            }
+          ],
+          "goal": "SQLite 기반 업무 관리 웹 애플리케이션을 구현하고, 업무 등록, 수정, 삭제, 우선순위 설정, 완료 처리, 검색 기능을 포함한 테스트를 작성합니다. 사용자 인증 및 권한 관리 기능도 포함합니다.",
+          "id": "s1",
+          "paths": [
+            "app.py",
+            "test_app.py"
+          ],
+          "requirement_ids": [
+            "COMMON-01",
+            "COMMON-02",
+            "COMMON-03"
+          ],
+          "title": "SQLite 기반 업무 관리 웹 애플리케이션 구현 및 테스트"
+        }
+      ],
+      "summary": "SQLite 기반 업무 관리 웹 애플리케이션을 구현하고, 업무 등록, 수정, 삭제, 우선순위 설정, 완료 처리, 검색 기능을 포함한 테스트를 작성합니다."
+    }
+  },
+  {
+    "attempt": 2,
+    "plan": {
+      "requirements": [
+        {
+          "id": "REQ-01",
+          "text": "SQLite 데이터베이스를 사용하여 업무 관리 시스템을 구현해야 한다."
+        },
+        {
+          "id": "REQ-02",
+          "text": "업무 등록, 수정, 삭제, 우선순위 설정, 완료 처리, 검색 기능을 제공해야 한다."
+        },
+        {
+          "id": "REQ-03",
+          "text": "웹 애플리케이션을 통해 사용자가 업무를 관리할 수 있어야 한다."
+        },
+        {
+          "id": "REQ-04",
+          "text": "검색 기능은 업무 제목, 내용, 상태, 우선순위 등을 기준으로 수행해야 한다."
+        },
+        {
+          "id": "REQ-05",
+          "text": "업무 상태는 '등록', '진행 중', '완료' 등으로 구분되어야 한다."
+        },
+        {
+          "id": "REQ-06",
+          "text": "업무 우선순위는 1~5까지의 숫자로 설정할 수 있어야 한다."
+        },
+        {
+          "id": "REQ-07",
+          "text": "업무 수정 및 삭제 기능은 사용자 인증을 통해 보호되어야 한다."
+        },
+        {
+          "id": "REQ-08",
+          "text": "업무 완료 처리 시 상태를 '완료'로 변경하고, 완료된 업무는 별도의 목록에서 관리해야 한다."
+        }
+      ],
+      "steps": [
+        {
+          "checks": [
+            {
+              "kind": "python_syntax",
+              "path": "app.py"
+            },
+            {
+              "kind": "python_test",
+              "path": "test_app.py"
+            }
+          ],
+          "goal": "SQLite 데이터베이스를 사용하여 업무 관리 시스템을 구현하고, 사용자 인증을 통한 업무 수정 및 삭제 기능을 제공해야 한다.",
+          "id": "s1",
+          "paths": [
+            "app.py",
+            "test_app.py"
+          ],
+          "requirement_ids": [
+            "REQ-01",
+            "REQ-02",
+            "REQ-03",
+            "REQ-07"
+          ],
+          "title": "업무 관리 시스템 구현 및 사용자 인증 기능 추가"
+        },
+        {
+          "checks": [
+            {
+              "kind": "python_syntax",
+              "path": "search.py"
+            },
+            {
+              "kind": "python_test",
+              "path": "test_search.py"
+            }
+          ],
+          "goal": "검색 기능을 구현하여 업무 제목, 내용, 상태, 우선순위 등을 기준으로 업무를 검색할 수 있어야 한다.",
+          "id": "s2",
+          "paths": [
+            "search.py",
+            "test_search.py"
+          ],
+          "requirement_ids": [
+            "REQ-01",
+            "REQ-02",
+            "REQ-04"
+          ],
+          "title": "검색 기능 구현"
+        },
+        {
+          "checks": [
+            {
+              "kind": "python_syntax",
+              "path": "priority.py"
+            },
+            {
+              "kind": "python_test",
+              "path": "test_priority.py"
+            }
+          ],
+          "goal": "업무 우선순위 설정 기능을 구현하여 1~5까지의 숫자로 우선순위를 설정할 수 있어야 한다.",
+          "id": "s3",
+          "paths": [
+            "priority.py",
+            "test_priority.py"
+          ],
+          "requirement_ids": [
+            "REQ-01",
+            "REQ-02",
+            "REQ-06"
+          ],
+          "title": "업무 우선순위 설정 기능 구현"
+        },
+        {
+          "checks": [
+            {
+              "kind": "python_syntax",
+              "path": "complete.py"
+            },
+            {
+              "kind": "python_test",
+              "path": "test_complete.py"
+            }
+          ],
+          "goal": "업무 완료 처리 기능을 구현하여 상태를 '완료'로 변경하고, 완료된 업무는 별도의 목록에서 관리해야 한다.",
+          "id": "s4",
+          "paths": [
+            "complete.py",
+            "test_complete.py"
+          ],
+          "requirement_ids": [
+            "REQ-01",
+            "REQ-02",
+            "REQ-08"
+          ],
+          "title": "업무 완료 처리 기능 구현"
+        }
+      ],
+      "summary": "SQLite 기반 업무 관리 웹 애플리케이션을 구현하고, 업무 등록, 수정, 삭제, 우선순위 설정, 완료 처리, 검색 기능을 제공하는 Python 프로그램을 개발합니다."
+    }
+  }
+]

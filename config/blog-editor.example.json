@@ -1,0 +1,8 @@
+{
+  "url": "https://playground.wordpress.net/?url=/wp-admin/post-new.php&mode=seamless&login=yes",
+  "headless": true,
+  "timeout_ms": 120000,
+  "publish_enabled": false,
+  "expected_site_url": null,
+  "expected_user": null
+}

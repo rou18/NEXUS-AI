@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "role",
+    "input",
+    "output",
+    "permissions",
+    "dependencies",
+    "plan"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{1,48}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "role": {
+      "const": "worker"
+    },
+    "input": {},
+    "output": {},
+    "permissions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "workspace_write",
+          "workspace_read",
+          "python_version"
+        ]
+      }
+    },
+    "dependencies": {
+      "const": []
+    },
+    "plan": {
+      "$ref": "plan.schema.json"
+    }
+  },
+  "additionalProperties": false
+}

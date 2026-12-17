@@ -1,0 +1,13 @@
+[
+  {"Id":"docker", "Name":"Docker Desktop", "Modes":["Basic","Full","Development","Unattended"], "Dependencies":[], "Interactive":false},
+  {"Id":"ollama", "Name":"NEXUS Ollama", "Modes":["Basic","Full","Development","Unattended"], "Dependencies":[], "Interactive":false},
+  {"Id":"api", "Name":"NEXUS API", "Modes":["Basic","Full","Development","Unattended"], "Dependencies":["ollama"], "Interactive":false},
+  {"Id":"improve", "Name":"Independent improvement watcher", "Modes":["Full","Development","Unattended"], "Dependencies":["ollama"], "Interactive":false},
+  {"Id":"chat", "Name":"NEXUS chat", "Modes":["Basic","Full"], "Dependencies":["ollama"], "Interactive":true},
+  {"Id":"office", "Name":"Team Office", "Modes":["Basic","Full","Development"], "Dependencies":[], "Interactive":true},
+  {"Id":"gemini", "Name":"Gemini (Antigravity CLI)", "Modes":[], "Dependencies":[], "Interactive":true,"ManualOnly":true},
+  {"Id":"grok", "Name":"Grok Build (reserve)", "Modes":[], "Dependencies":[], "Interactive":true,"ManualOnly":true},
+  {"Id":"codex", "Name":"Codex CLI", "Modes":[], "Dependencies":[], "Interactive":true,"ManualOnly":true},
+  {"Id":"discord", "Name":"Discord bot", "Modes":["Full","Unattended"], "Dependencies":[], "Interactive":false},
+  {"Id":"n8n", "Name":"n8n", "Modes":["Full","Unattended"], "Dependencies":[], "Interactive":false}
+]

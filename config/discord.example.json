@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "guild_id": "REPLACE_WITH_YOUR_DISCORD_GUILD_ID",
+  "guild_name": "NEXUS COMPANY",
+  "bot_id": "REPLACE_WITH_YOUR_BOT_ID",
+  "bot_name": "NEXUS Bot",
+  "manager_ids": [
+    "REPLACE_WITH_MANAGER_USER_ID"
+  ],
+  "categories": {
+    "hq": "REPLACE_WITH_CATEGORY_HQ_ID",
+    "office": "REPLACE_WITH_CATEGORY_OFFICE_ID",
+    "collab": "REPLACE_WITH_CATEGORY_COLLAB_ID",
+    "system": "REPLACE_WITH_CATEGORY_SYSTEM_ID"
+  },
+  "channels": {
+    "대표-업무지시": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "hq"},
+    "승인요청": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "hq"},
+    "실시간-업무현황": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "hq"},
+    "최종-결과보고": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "hq"},
+    "오류-차단보고": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "hq"},
+    "7f-대표총괄실": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "office"},
+    "6f-투자팀": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "office"},
+    "5f-테스트팀": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "office"},
+    "4f-qa팀": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "office"},
+    "3f-블로그팀": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "office"},
+    "2f-개발팀": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "office"},
+    "1f-유튜브팀": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "office"},
+    "부서간-업무협의": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "collab"},
+    "업무-인계기록": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "collab"},
+    "자기개선-보고": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "collab"},
+    "시스템-상태": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "system"},
+    "실행로그": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "system"},
+    "보안-감사기록": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "system"},
+    "개발-인계문서": {"id": "REPLACE_WITH_CHANNEL_ID", "category": "system"}
+  },
+  "updated_at": 0
+}
